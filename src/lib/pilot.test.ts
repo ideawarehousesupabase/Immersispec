@@ -9,7 +9,6 @@ const valid: PilotEnquiry = {
   organisationType: 'Interior design practice',
   projectType: 'Workplace fit-out',
   message: 'We would like to trial model-linked approvals on a 2,000 m² workplace fit-out.',
-  consent: true,
 };
 
 describe('validatePilotEnquiry', () => {
@@ -29,10 +28,6 @@ describe('validatePilotEnquiry', () => {
 
   it('asks for a short description of the pilot (at least 20 characters)', () => {
     expect(validatePilotEnquiry({ ...valid, message: 'Too short' }).message).toBeDefined();
-  });
-
-  it('requires acknowledgement of the demonstration notice', () => {
-    expect(validatePilotEnquiry({ ...valid, consent: false }).consent).toBeDefined();
   });
 
   it('only accepts a known plan when one is given', () => {

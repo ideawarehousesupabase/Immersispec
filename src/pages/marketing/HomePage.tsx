@@ -258,9 +258,9 @@ export default function HomePage() {
       {/* Demo */}
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28" id="demo">
         <SectionHeading
-          eyebrow="Product demonstration"
+          eyebrow="Live preview"
           title="Try it: switch an option and watch the cost route change."
-          description="This preview uses the sample London Office Fit-out project from the interactive prototype. Select an option for the reception feature wall; the approval route follows the cost-threshold rules."
+          description="This preview uses the London Office Fit-out project. Select an option for the reception feature wall; the approval route follows the cost-threshold rules."
         />
         <div className="mt-12">
           <OptionReviewDemo />
@@ -348,7 +348,7 @@ export default function HomePage() {
                 Enquire about a pilot
               </ButtonLink>
               <ButtonLink to="/register" size="lg" variant="light">
-                Try the prototype
+                Get started
               </ButtonLink>
             </div>
           </div>

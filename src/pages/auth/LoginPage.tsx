@@ -8,7 +8,7 @@ import { useSession } from '../../store/sessionStore';
 import { validateLogin } from '../../lib/auth/validation';
 import { AuthError } from '../../lib/auth/errors';
 import type { LoginInput } from '../../lib/auth/types';
-import { AuthLayout, DemoAuthNotice } from './AuthLayout';
+import { AuthLayout } from './AuthLayout';
 
 export default function LoginPage() {
   const login = useSession((s) => s.login);
@@ -45,7 +45,7 @@ export default function LoginPage() {
       subtitle="Access your ImmersiSpec Twin workspace."
       footer={
         <>
-          New to the prototype?{' '}
+          New to ImmersiSpec Twin?{' '}
           <Link to="/register" className="font-medium text-brand-700 hover:text-brand-800">
             Create an account
           </Link>
@@ -79,7 +79,6 @@ export default function LoginPage() {
         <Button type="submit" size="lg" className="w-full" loading={busy}>
           Log in
         </Button>
-        <DemoAuthNotice />
       </form>
     </AuthLayout>
   );

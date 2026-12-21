@@ -11,7 +11,6 @@ export interface PilotEnquiry {
   projectType: string;
   plan: Plan['id'] | '';
   message: string;
-  consent: boolean;
 }
 
 export const ORGANISATION_TYPES = [
@@ -35,7 +34,6 @@ export function emptyPilotEnquiry(plan: string | null = null): PilotEnquiry {
     projectType: '',
     plan: PLAN_IDS.includes(plan as Plan['id']) ? (plan as Plan['id']) : '',
     message: '',
-    consent: false,
   };
 }
 
@@ -51,6 +49,5 @@ export function validatePilotEnquiry(input: PilotEnquiry): PilotErrors {
   if (!input.projectType) errors.projectType = 'Choose a project type.';
   if (input.plan && !PLAN_IDS.includes(input.plan)) errors.plan = 'Choose one of the listed plans.';
   if (input.message.trim().length < 20) errors.message = 'Tell us a little about the project (at least 20 characters).';
-  if (!input.consent) errors.consent = 'Please confirm you have read the notice.';
   return errors;
 }

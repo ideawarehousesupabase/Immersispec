@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, ClipboardList, Info, Timer, Users } from 'lucide-react';
+import { CheckCircle2, ClipboardList, Timer, Users } from 'lucide-react';
 import { Button, ButtonLink } from '../../components/ui/Button';
 import { Input, Select, Textarea } from '../../components/ui/Field';
-import { Callout } from '../../components/ui/Feedback';
 import { SectionHeading } from '../../components/marketing/MarketingLayout';
 import { PLANS } from '../../data/pricing';
 import { emptyPilotEnquiry, ORGANISATION_TYPES, PROJECT_TYPES, validatePilotEnquiry, type PilotEnquiry, type PilotErrors } from '../../lib/pilot';
@@ -77,12 +76,9 @@ export default function PilotPage() {
               </div>
               <h2 className="mt-4 text-xl font-semibold tracking-tight text-ink-950">Thank you, {submitted.fullName.split(' ')[0]}</h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-ink-600">
-                Your enquiry for {submitted.organisation} has been recorded in this demonstration
-                {submitted.plan ? ` (${PLANS.find((p) => p.id === submitted.plan)?.name} plan)` : ''}.
+                Your enquiry details for {submitted.organisation}
+                {submitted.plan ? ` (${PLANS.find((p) => p.id === submitted.plan)?.name} plan)` : ''} are complete.
               </p>
-              <Callout tone="neutral" className="mx-auto mt-5 max-w-md text-left" icon={<Info className="size-4" />}>
-                This is an interactive prototype. The enquiry was validated in your browser only: nothing was sent to us or to any other service, and nothing was stored.
-              </Callout>
               <div className="mt-6 flex flex-wrap justify-center gap-2">
                 <Button
                   variant="secondary"
@@ -93,7 +89,7 @@ export default function PilotPage() {
                 >
                   Send another enquiry
                 </Button>
-                <ButtonLink to="/register">Try the prototype</ButtonLink>
+                <ButtonLink to="/register">Get started</ButtonLink>
               </div>
             </div>
           ) : (
@@ -183,25 +179,6 @@ export default function PilotPage() {
                 onChange={(e) => set('message', e.target.value)}
                 error={errors.message}
               />
-              <div>
-                <label className="flex items-start gap-3 text-sm text-ink-700">
-                  <input
-                    id="pilot-consent"
-                    type="checkbox"
-                    className="mt-0.5 size-4 rounded border-ink-300 accent-brand-700"
-                    checked={form.consent}
-                    onChange={(e) => set('consent', e.target.checked)}
-                    aria-invalid={!!errors.consent}
-                    aria-describedby={errors.consent ? 'pilot-consent-error' : undefined}
-                  />
-                  <span>I understand this prototype form is for demonstration: the enquiry is checked in the browser and is not sent or stored.</span>
-                </label>
-                {errors.consent && (
-                  <p id="pilot-consent-error" className="mt-1.5 pl-7 text-xs text-[#a3213f]" role="alert">
-                    {errors.consent}
-                  </p>
-                )}
-              </div>
               <Button type="submit" size="lg" className="w-full" loading={submitting}>
                 Send enquiry
               </Button>

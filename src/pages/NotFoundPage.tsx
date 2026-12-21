@@ -12,7 +12,7 @@ export default function NotFoundPage({ inApp = false }: { inApp?: boolean }) {
         </div>
         <p className="font-mono text-xs uppercase tracking-widest text-ink-500">Error 404</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink-950">This page does not exist</h1>
-        <p className="mt-2 text-sm text-ink-600">The link may be out of date, or the record may have been removed from this demonstration.</p>
+        <p className="mt-2 text-sm text-ink-600">The link may be out of date, or the record may have been removed.</p>
         <div className="mt-6 flex justify-center gap-2">
           <ButtonLink to={inApp ? '/app' : '/'}>{inApp ? 'Go to dashboard' : 'Go to home page'}</ButtonLink>
         </div>

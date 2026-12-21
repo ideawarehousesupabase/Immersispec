@@ -1,22 +1,10 @@
 import type { ReactNode } from 'react';
-import { Check, ShieldAlert } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ButtonLink, Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { useSession } from '../../store/sessionStore';
 import { ROLE_LABEL } from '../../domain/types';
-
-export function DemoAuthNotice() {
-  return (
-    <div className="flex gap-2.5 rounded-lg border border-ink-200 bg-ink-50 px-3.5 py-3 text-xs leading-relaxed text-ink-600">
-      <ShieldAlert className="mt-0.5 size-4 shrink-0 text-ink-500" aria-hidden />
-      <p>
-        <span className="font-semibold text-ink-800">Demonstration sign-in.</span> Accounts are kept in a Firestore <code className="font-mono">users</code> collection
-        with salted password hashes. This is not production-grade authentication: use a made-up name and a password you do not use anywhere else.
-      </p>
-    </div>
-  );
-}
 
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle: ReactNode; children: ReactNode; footer: ReactNode }) {
   const user = useSession((s) => s.user);
@@ -50,10 +38,10 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
         </div>
       </div>
       <aside className="grid-paper-dark relative hidden overflow-hidden bg-ink-950 px-12 py-16 text-white lg:flex lg:flex-col lg:justify-center">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-brand-300">Interactive prototype</p>
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-brand-300">ImmersiSpec Twin</p>
         <h2 className="mt-3 max-w-md text-3xl font-semibold tracking-[-0.02em] text-balance">Three roles. One decision record.</h2>
         <p className="mt-3 max-w-md text-ink-300">
-          Sign up as a Designer, Client Approver or Contractor to explore the London Office Fit-out and two further demonstration projects.
+          Sign up as a Designer, Client Approver or Contractor to work on the London Office Fit-out and two further projects.
         </p>
         <ul className="mt-8 max-w-md space-y-3 text-sm text-ink-200">
           {[
@@ -69,7 +57,6 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
           ))}
         </ul>
         <p className="mt-10 max-w-md text-xs text-ink-400">
-          Project data is demonstration data held in your browser. Only your account record is stored in Firebase.{' '}
           <Link to="/product" className="underline underline-offset-2 hover:text-white">
             About the product
           </Link>

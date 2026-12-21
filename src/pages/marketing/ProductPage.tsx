@@ -57,7 +57,7 @@ export default function ProductPage() {
               Enquire about a pilot
             </ButtonLink>
             <ButtonLink to="/register" variant="secondary">
-              Open the interactive prototype
+              Get started
             </ButtonLink>
           </div>
         </div>
@@ -113,7 +113,6 @@ export default function ProductPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-ink-500">Thresholds shown are the demonstration configuration; each project sets its own matrix.</p>
         </Block>
 
         <Block id="receipts" icon={Receipt} eyebrow="Decision receipts" title="A clear record of what was approved.">
@@ -121,9 +120,6 @@ export default function ProductPage() {
             Every approval issues a receipt: the element, specification, selected option, quantity, allowance and approved cost, approver and authority, timestamp and
             model revision, together with a reference fingerprint of those details. If a later revision changes the element, the receipt is marked as superseded and a
             new approval issues a new receipt.
-          </p>
-          <p className="mt-3 rounded-lg bg-white px-4 py-3 text-sm text-ink-600 ring-1 ring-sand-200">
-            In this prototype the receipt reference and verification check are simulated. They demonstrate the workflow and are not a cryptographic signature.
           </p>
         </Block>
 

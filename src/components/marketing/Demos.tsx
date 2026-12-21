@@ -66,7 +66,7 @@ export function HeroVisual() {
         </div>
         <div className="aspect-[56/38] bg-[#eef0f2]">
           {src ? (
-            <img src={src} alt="3D model of the reception in the London Office Fit-out demonstration project" className="h-full w-full object-cover" />
+            <img src={src} alt="3D model of the reception in the London Office Fit-out project" className="h-full w-full object-cover" />
           ) : failed ? (
             <div className="grid-paper flex h-full items-center justify-center text-sm text-ink-500">3D preview needs WebGL</div>
           ) : (
@@ -132,7 +132,7 @@ export function OptionReviewDemo() {
               ariaLabel="Interactive 3D preview of the reception. Drag to orbit."
             >
               <div className="pointer-events-none absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-ink-600 shadow-card">
-                Drag to orbit · sample demonstration model
+                Drag to orbit
               </div>
             </ModelViewer>
           </Suspense>

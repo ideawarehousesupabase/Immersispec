@@ -146,7 +146,7 @@ function MarketingFooter() {
           />
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-ink-500 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} ImmersiSpec Twin. Interactive prototype for demonstration purposes.</p>
+          <p>© {new Date().getFullYear()} ImmersiSpec Twin.</p>
           <p>Designed for UK interior design practices, fit-out contractors and client project teams.</p>
         </div>
       </div>

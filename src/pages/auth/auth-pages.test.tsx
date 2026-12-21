@@ -147,3 +147,22 @@ describe('account management', () => {
     expect(localStorage.getItem(SESSION_KEY)).toBeNull();
   });
 });
+
+describe('public pages', () => {
+  const DISCLAIMER = /demonstration|prototype|simulated|not production|\bdemo\b/i;
+  it.each(['/', '/product', '/pricing', '/pilot', '/login', '/register', '/no-such-page'])('%s carries no demonstration or prototype wording', async (path) => {
+    renderAt(path);
+    await screen.findByRole('heading', { level: 1 }, { timeout: 8000 });
+    expect(document.body.textContent ?? '').not.toMatch(DISCLAIMER);
+    // Image descriptions are read aloud, so they count too.
+    for (const img of document.querySelectorAll('img[alt], [aria-label]')) {
+      expect(img.getAttribute('alt') ?? img.getAttribute('aria-label') ?? '', path).not.toMatch(DISCLAIMER);
+    }
+  });
+
+  it('sends a pilot enquiry without a demonstration tick-box', async () => {
+    renderAt('/pilot');
+    await screen.findByRole('heading', { level: 1 }, { timeout: 8000 });
+    expect(screen.queryByRole('checkbox')).toBeNull();
+  });
+});

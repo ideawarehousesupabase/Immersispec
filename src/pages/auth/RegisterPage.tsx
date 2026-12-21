@@ -10,7 +10,7 @@ import { AuthError } from '../../lib/auth/errors';
 import type { RegistrationInput } from '../../lib/auth/types';
 import { ROLE_LABEL, type Role } from '../../domain/types';
 import { cn } from '../../lib/format';
-import { AuthLayout, DemoAuthNotice } from './AuthLayout';
+import { AuthLayout } from './AuthLayout';
 
 const ROLE_OPTIONS: { role: Role; icon: typeof PenTool; description: string }[] = [
   { role: 'designer', icon: PenTool, description: 'Create and submit decisions, issue model revisions.' },
@@ -132,7 +132,6 @@ export default function RegisterPage() {
         <Button type="submit" size="lg" className="w-full" loading={busy}>
           Create account
         </Button>
-        <DemoAuthNotice />
       </form>
     </AuthLayout>
   );
