@@ -112,7 +112,7 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="grid-paper relative overflow-hidden border-b border-sand-200">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-[1.02fr_1fr] lg:px-8 lg:pb-28 lg:pt-20">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-[1.02fr_1fr] lg:px-8 lg:pb-28 lg:pt-20">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-ink-600 shadow-card ring-1 ring-ink-200">
               <span className="size-1.5 rounded-full bg-brand-600" aria-hidden />
@@ -141,7 +141,7 @@ export default function HomePage() {
 
       {/* Problem */}
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28" aria-labelledby="problem">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div id="problem">
             <SectionHeading
               eyebrow="The problem"
@@ -154,7 +154,7 @@ export default function HomePage() {
           </div>
           <ol className="divide-y divide-sand-200 overflow-hidden rounded-2xl bg-white ring-1 ring-sand-200">
             {PAINS.map((p, i) => (
-              <li key={p.title} className="grid gap-2 px-5 py-4 sm:grid-cols-[180px_1fr]">
+              <li key={p.title} className="grid grid-cols-1 gap-2 px-5 py-4 sm:grid-cols-[180px_1fr]">
                 <div className="flex items-start gap-3">
                   <span className="font-mono text-xs text-ink-400">0{i + 1}</span>
                   <p className="text-sm font-semibold text-ink-900">{p.title}</p>
@@ -178,7 +178,7 @@ export default function HomePage() {
             title="A decision layer on top of the tools you already use."
             description="Revit or IFC remains the source of geometry and metadata. ImmersiSpec Twin does not replace Revit or Autodesk Construction Cloud; it makes the high-risk decision process structured, spatial and traceable."
           />
-          <div className="mt-14 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1.3fr_auto_1fr]">
+          <div className="mt-14 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[1fr_auto_1.3fr_auto_1fr]">
             <div className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
               <p className="font-mono text-xs uppercase tracking-widest text-ink-400">Authoring</p>
               <p className="mt-3 text-lg font-semibold">Revit and IFC models</p>
@@ -265,7 +265,7 @@ export default function HomePage() {
         <div className="mt-12">
           <OptionReviewDemo />
         </div>
-        <div className="mt-16 grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mt-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <h3 className="text-2xl font-semibold tracking-tight text-ink-950">Revision-Drift Guard</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
@@ -335,7 +335,7 @@ export default function HomePage() {
       {/* Pilot CTA */}
       <section className="px-5 pb-20 lg:px-8 lg:pb-28">
         <div className="grid-paper-dark mx-auto max-w-7xl overflow-hidden rounded-3xl bg-ink-950 px-8 py-14 text-white md:px-14 md:py-16">
-          <div className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="text-3xl font-semibold tracking-[-0.02em] text-balance md:text-4xl">Run a paid pilot on a live project.</h2>
               <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-300">

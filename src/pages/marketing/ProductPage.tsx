@@ -20,7 +20,7 @@ const DECISION_FIELDS = [
 function Block({ id, icon: Icon, eyebrow, title, children }: { id?: string; icon: typeof Box; eyebrow: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 border-t border-sand-200 py-16 first:border-t-0 lg:py-20">
-      <div className="grid gap-10 lg:grid-cols-[320px_1fr]">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[320px_1fr]">
         <div>
           <div className="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
             <Icon className="size-5" aria-hidden />

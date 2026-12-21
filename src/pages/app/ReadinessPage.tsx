@@ -214,7 +214,7 @@ export default function ReadinessPage() {
               {ranking.map((item) => {
                 const visible = item.decision && canRoleSeeDecision(item.decision, role);
                 return (
-                  <li key={item.element.id} className="grid items-center gap-x-4 gap-y-2 px-5 py-3 sm:grid-cols-[260px_minmax(0,1fr)_48px]">
+                  <li key={item.element.id} className="grid grid-cols-1 items-center gap-x-4 gap-y-2 px-5 py-3 sm:grid-cols-[260px_minmax(0,1fr)_48px]">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-ink-900">
                         <Mono className="text-ink-500">{item.element.id}</Mono> {item.element.name}

@@ -117,7 +117,7 @@ export function OptionReviewDemo() {
   const preview = useMemo(() => ({ 'WALL-002': optionId }), [optionId]);
 
   return (
-    <div className="grid overflow-hidden rounded-2xl bg-white shadow-pop ring-1 ring-ink-900/10 lg:grid-cols-[1fr_340px]">
+    <div className="grid grid-cols-1 overflow-hidden rounded-2xl bg-white shadow-pop ring-1 ring-ink-900/10 lg:grid-cols-[1fr_340px]">
       <div ref={ref} className="relative aspect-[4/3] bg-[#eef0f2] lg:aspect-auto lg:min-h-[460px]">
         {near && model ? (
           <Suspense fallback={<div className="absolute inset-0 animate-pulse bg-ink-100" />}>

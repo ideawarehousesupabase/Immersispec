@@ -95,7 +95,7 @@ export default function PricingPage() {
       </section>
 
       <section className="border-t border-sand-200 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-20">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-20">
           <SectionHeading eyebrow="Questions" title="Frequently asked" />
           <div className="divide-y divide-sand-200 rounded-2xl ring-1 ring-sand-200">
             {FAQ.map((item, i) => {

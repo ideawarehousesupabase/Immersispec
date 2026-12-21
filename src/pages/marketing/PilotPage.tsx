@@ -46,7 +46,7 @@ export default function PilotPage() {
 
   return (
     <section className="grid-paper min-h-[70vh] border-b border-sand-200">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[0.85fr_1.15fr] lg:px-8 lg:py-20">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[0.85fr_1.15fr] lg:px-8 lg:py-20">
         <div>
           <SectionHeading
             level={1}

@@ -208,7 +208,7 @@ export default function DecisionDetailPage() {
       <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-6">
           <Card className="overflow-hidden">
-            <div className="grid md:grid-cols-[minmax(0,1fr)_300px]">
+            <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px]">
               {model && <OptionSnapshot model={model} elementId={el.id} optionId={option.id} alt={`${option.name} on ${el.name}`} className="aspect-[56/38] md:aspect-auto md:min-h-[260px]" />}
               <div className="p-5">
                 <div className="flex items-center gap-3">

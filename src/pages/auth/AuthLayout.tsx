@@ -23,7 +23,7 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
   const logout = useSession((s) => s.logout);
 
   return (
-    <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-[1fr_0.9fr]">
+    <div className="grid grid-cols-1 min-h-[calc(100vh-4rem)] lg:grid-cols-[1fr_0.9fr]">
       <div className="flex items-start justify-center px-5 py-12 sm:items-center lg:px-12">
         <div className="w-full max-w-md">
           {user ? (
