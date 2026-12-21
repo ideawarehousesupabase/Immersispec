@@ -270,8 +270,8 @@ export function useApprovalDialog() {
         <div className="space-y-4">
           {state.mode === 'director' && (
             <>
-              <Callout tone="info" icon={<ArrowUpRight className="size-4" />} title="Simulated Director response">
-                {director} (Client Project Director) has no login in this prototype. Record the Director’s decision here: it is saved in the Director’s name and
+              <Callout tone="info" icon={<ArrowUpRight className="size-4" />} title="Director’s response">
+                Record the decision received from {director} (Client Project Director). It is saved in the Director’s name and
                 authority, with a note that you recorded it.
               </Callout>
               <fieldset>

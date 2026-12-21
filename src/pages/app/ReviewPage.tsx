@@ -109,7 +109,7 @@ function ReviewPage({ projectId }: { projectId: string }) {
         description="Navigate the model, select an element and compare its design options. Choosing an option creates a decision linked to the element and the current model revision."
         meta={
           <span className="text-xs text-ink-500">
-            Model {data.revisions[project.currentRevisionId]?.code} · {elements.length} elements · demonstration model (no live Revit or IFC connection)
+            Model {data.revisions[project.currentRevisionId]?.code} · {elements.length} elements
           </span>
         }
       />

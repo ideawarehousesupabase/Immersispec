@@ -137,7 +137,7 @@ export default function ReceiptDetailPage() {
           {model && (
             <div className="border-b border-ink-100">
               <OptionSnapshot model={model} elementId={receipt.elementId} optionId={receipt.optionId} alt={`Approved option ${receipt.optionName}`} className="aspect-[56/26]" />
-              <p className="bg-ink-50 px-6 py-2 text-[11px] text-ink-500">Visual snapshot of the approved option rendered from the demonstration model.</p>
+              <p className="bg-ink-50 px-6 py-2 text-[11px] text-ink-500">Visual snapshot of the approved option rendered from the model.</p>
             </div>
           )}
           <dl className="grid grid-cols-1 gap-x-8 gap-y-3 px-6 py-5 sm:grid-cols-2">
@@ -154,7 +154,7 @@ export default function ReceiptDetailPage() {
           </div>
           <div className="border-t border-dashed border-ink-200 bg-ink-50/70 px-6 py-4">
             <p className="flex items-center gap-1.5 text-xs text-ink-500">
-              <Fingerprint className="size-3.5" /> Prototype fingerprint (simulated)
+              <Fingerprint className="size-3.5" /> Receipt fingerprint
             </p>
             <p className="mt-1 break-all font-mono text-sm text-ink-900">{receipt.fingerprint}</p>
           </div>
@@ -162,7 +162,7 @@ export default function ReceiptDetailPage() {
 
         <div className="space-y-6 print:hidden">
           <Card>
-            <CardHeader title="Verification" description="Simulated check for this prototype" />
+            <CardHeader title="Verification" description="Checks the receipt against the decision record" />
             <CardBody>
               <div
                 className={cn(

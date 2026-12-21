@@ -79,7 +79,7 @@ A production build would replace this with Firebase Authentication (or another i
    The register, dashboards, readiness, receipts and procurement all update.
 5. **Contractor:** review *Approved specifications* and export approved decisions from *Procurement export* as CSV or PDF. Re-opened decisions are flagged and excluded.
 
-*Account menu → Reset demonstration data* restores the original scenario, including the unprocessed Rev D.
+Project data is saved in the browser. To start again from the original scenario, including the unprocessed Rev D, clear the site data for the app in your browser.
 
 ## How the rules work
 
@@ -107,7 +107,7 @@ src/
 
 ## Tests
 
-`npm test` runs 146 tests in 11 files. They cover:
+`npm test` runs 150 tests in 11 files. They cover:
 
 - the domain rules: approval matrix, drift guard, readiness, LRM and receipts;
 - the auth service and Firestore repository, against an in-memory repository;

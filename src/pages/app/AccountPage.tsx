@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { KeyRound, RotateCcw, ShieldAlert, Trash2, UserRound } from 'lucide-react';
+import { KeyRound, Trash2, UserRound } from 'lucide-react';
 import { useSession } from '../../store/sessionStore';
-import { useApp } from '../../store/appStore';
 import { AuthError } from '../../lib/auth/errors';
 import { validatePasswordStrength, validateProfile } from '../../lib/auth/validation';
 import { ROLE_LABEL } from '../../domain/types';
@@ -117,10 +116,8 @@ function PasswordCard() {
 export default function AccountPage() {
   const user = useSession((s) => s.user)!;
   const deleteAccount = useSession((s) => s.deleteAccount);
-  const resetDemo = useApp((s) => s.resetDemo);
   const navigate = useNavigate();
   const [deleting, setDeleting] = useState(false);
-  const [resetting, setResetting] = useState(false);
   const [password, setPassword] = useState('');
   const [deleteError, setDeleteError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -143,11 +140,7 @@ export default function AccountPage() {
 
   return (
     <>
-      <PageHeader title="Account settings" description="Manage your profile and sign-in details for this demonstration workspace." />
-      <Callout tone="warning" icon={<ShieldAlert className="size-4" />} title="Demonstration sign-in" className="mb-6">
-        This prototype stores accounts in a Firestore <code className="font-mono">users</code> collection with salted password hashes. It is not production-grade
-        authentication. Do not reuse a real password.
-      </Callout>
+      <PageHeader title="Account settings" description="Manage your profile and sign-in details." />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-6">
           <ProfileCard />
@@ -167,22 +160,10 @@ export default function AccountPage() {
               />
             </CardBody>
           </Card>
-          <Card>
-            <CardHeader title="Demonstration data" icon={<RotateCcw className="size-4" />} />
-            <CardBody>
-              <p className="text-[13px] text-ink-600">
-                Projects, decisions, receipts and revisions are held in this browser only. Resetting restores the original London, Manchester and Edinburgh scenarios, including the
-                unprocessed Rev D.
-              </p>
-              <Button variant="secondary" className="mt-4" onClick={() => setResetting(true)}>
-                Reset demonstration data
-              </Button>
-            </CardBody>
-          </Card>
           <Card className="border-[#efc0cd]">
             <CardHeader title="Delete account" icon={<Trash2 className="size-4" />} />
             <CardBody>
-              <p className="text-[13px] text-ink-600">Permanently removes your user record. Demonstration project data in this browser is not affected.</p>
+              <p className="text-[13px] text-ink-600">Permanently removes your user record and signs you out.</p>
               <Button variant="danger" className="mt-4" onClick={() => setDeleting(true)}>
                 Delete my account
               </Button>
@@ -223,29 +204,6 @@ export default function AccountPage() {
           error={deleteError || undefined}
         />
       </Modal>
-
-      <Modal
-        open={resetting}
-        onClose={() => setResetting(false)}
-        title="Reset demonstration data?"
-        description="All decisions, approvals, receipts, revisions and exports made in this browser are replaced with the original demonstration data."
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setResetting(false)}>
-              Cancel
-            </Button>
-            <Button
-              onClick={() => {
-                resetDemo();
-                setResetting(false);
-                toast.success('Demonstration data reset');
-              }}
-            >
-              Reset data
-            </Button>
-          </>
-        }
-      />
     </>
   );
 }

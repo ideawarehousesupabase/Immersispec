@@ -18,13 +18,10 @@ import {
   LogOut,
   Menu,
   Receipt,
-  RotateCcw,
   UserRound,
   X,
 } from 'lucide-react';
 import { Logo } from '../ui/Logo';
-import { Modal } from '../ui/Modal';
-import { Button } from '../ui/Button';
 import { toast } from '../ui/Feedback';
 import { useSession } from '../../store/sessionStore';
 import { useApp } from '../../store/appStore';
@@ -182,9 +179,6 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           ))}
         </ul>
       </nav>
-      <div className="border-t border-white/10 p-3">
-        <p className="px-2 text-[11px] leading-relaxed text-ink-500">Interactive prototype · demonstration data held in this browser</p>
-      </div>
     </div>
   );
 }
@@ -277,9 +271,7 @@ function NotificationBell() {
 function UserMenu() {
   const user = useSession((s) => s.user)!;
   const logout = useSession((s) => s.logout);
-  const resetDemo = useApp((s) => s.resetDemo);
   const [open, setOpen] = useState(false);
-  const [confirmReset, setConfirmReset] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -325,16 +317,6 @@ function UserMenu() {
           <button
             role="menuitem"
             onClick={() => {
-              setOpen(false);
-              setConfirmReset(true);
-            }}
-            className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-ink-700 hover:bg-ink-50"
-          >
-            <RotateCcw className="size-4 text-ink-500" /> Reset demonstration data
-          </button>
-          <button
-            role="menuitem"
-            onClick={() => {
               logout();
               toast.info('You have been logged out');
               navigate('/');
@@ -345,30 +327,6 @@ function UserMenu() {
           </button>
         </div>
       )}
-      <Modal
-        open={confirmReset}
-        onClose={() => setConfirmReset(false)}
-        title="Reset demonstration data?"
-        description="All projects, decisions, approvals, receipts, revisions and activity return to their starting state for every role in this browser. Your account is not affected."
-        size="sm"
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setConfirmReset(false)}>
-              Cancel
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                resetDemo();
-                setConfirmReset(false);
-                toast.success('Demonstration data reset');
-              }}
-            >
-              Reset data
-            </Button>
-          </>
-        }
-      />
     </div>
   );
 }

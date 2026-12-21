@@ -355,7 +355,7 @@ const initializer: StateCreator<AppState> = (set, get) => {
         role: 'client',
         title: `${AUTHORITY_LABEL['client-director']}, ${project.client}`,
       };
-      const recorded = `${note.trim()} (Director’s response recorded by ${actor.name} in this demonstration.)`;
+      const recorded = `${note.trim()} (Director’s response recorded by ${actor.name}.)`;
       if (outcome === 'approve') return issueApproval(decision, director, recorded);
       saveRejection(decision, director, recorded);
       return undefined;

@@ -40,7 +40,7 @@ async function buildPdf(lines: ExportLine[], scopeLabel: string, by: string): Pr
   doc.setFontSize(9);
   doc.setTextColor(90);
   doc.text(
-    pdfText(`Approved decisions only. Re-opened decisions are excluded. Generated ${formatDateTime(new Date().toISOString())} by ${by} (ImmersiSpec Twin demonstration).`),
+    pdfText(`Approved decisions only. Re-opened decisions are excluded. Generated ${formatDateTime(new Date().toISOString())} by ${by} in ImmersiSpec Twin.`),
     14,
     22,
   );

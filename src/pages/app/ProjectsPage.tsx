@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   const projects = Object.values(data.projects);
   return (
     <>
-      <PageHeader title="Projects" description="Demonstration projects in this workspace. Select a project to see its rooms, decisions and model revisions." />
+      <PageHeader title="Projects" description="Projects in this workspace. Select a project to see its rooms, decisions and model revisions." />
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3">
         {projects.map((p) => {
           const stats = projectStats(data, p.id);

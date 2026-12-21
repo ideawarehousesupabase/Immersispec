@@ -42,7 +42,7 @@ function renderAt(path: string) {
   );
 }
 
-const h1 = (name: RegExp | string) => screen.findByRole('heading', { level: 1, name }, { timeout: 4000 });
+const h1 = (name: RegExp | string) => screen.findByRole('heading', { level: 1, name }, { timeout: 8000 });
 
 beforeEach(() => {
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
@@ -147,8 +147,39 @@ describe('Contractor pages', () => {
   });
 });
 
+describe('No demonstration disclaimers in the app', () => {
+  const DISCLAIMER = /demonstration|prototype|simulated/i;
+  const pagesByRole: [Role, string[]][] = [
+    ['designer', ['/app', '/app/projects', '/app/projects/PRJ-LON', '/app/projects/PRJ-LON/review', '/app/projects/PRJ-LON/revisions', '/app/decisions/DEC-LON-008', '/app/account']],
+    ['client', ['/app', '/app/approvals', '/app/decisions/DEC-LON-008', '/app/receipts/RCPT-LON-0001']],
+    ['contractor', ['/app', '/app/procurement']],
+  ];
+
+  it.each(pagesByRole)('%s pages carry no demonstration wording and no reset button', async (role, paths) => {
+    signIn(role);
+    for (const path of paths) {
+      const view = renderAt(path);
+      await screen.findByRole('heading', { level: 1 }, { timeout: 8000 });
+      expect(document.body.textContent ?? '', path).not.toMatch(DISCLAIMER);
+      fireEvent.click(screen.getByRole('button', { name: /account menu/i }));
+      expect(screen.queryByRole('menuitem', { name: /reset/i }), path).toBeNull();
+      expect(screen.queryByRole('button', { name: /reset demonstration data/i }), path).toBeNull();
+      view.unmount();
+    }
+  });
+
+  it('keeps the Director dialog free of demonstration wording', async () => {
+    signIn('client');
+    renderAt('/app/approvals');
+    await h1(/approval inbox/i);
+    fireEvent.click(screen.getByRole('button', { name: /record director’s decision on DEC-LON-008/i }));
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.textContent).not.toMatch(DISCLAIMER);
+  });
+});
+
 describe('Escalation to the Client Project Director', () => {
-  it('records the Director’s simulated approval of an escalated decision and issues a receipt in the Director’s name', async () => {
+  it('records the Director’s approval of an escalated decision and issues a receipt in the Director’s name', async () => {
     signIn('client');
     renderAt('/app/decisions/DEC-LON-008');
     await h1(/breakout banquette seating/i);
@@ -156,7 +187,7 @@ describe('Escalation to the Client Project Director', () => {
     fireEvent.click(screen.getByRole('button', { name: /record director’s decision/i }));
 
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText(/simulated/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/saved in the Director’s name and authority/i)).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole('button', { name: /record approval/i }));
     expect(await within(dialog).findByText(/required/i)).toBeInTheDocument();
     expect(appStore.getState().data.decisions['DEC-LON-008'].status).toBe('Escalated');

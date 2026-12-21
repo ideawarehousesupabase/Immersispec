@@ -131,7 +131,7 @@ export default function ApprovalInboxPage() {
         <Card>
           <CardHeader
             title={`Escalated to the Client Project Director (${escalated.length})`}
-            description="Above your authority. The Director has no login in this prototype: record the Director’s decision when it is received."
+            description="Above your authority. Record the Director’s decision when it is received."
             icon={<ArrowUpRight className="size-4" />}
           />
           {escalated.length === 0 ? (

@@ -188,8 +188,8 @@ export default function DecisionDetailPage() {
         {decision.status === 'Escalated' && (
           <Callout tone="info" icon={<ArrowUpRight className="size-4" />} title="Escalated to the Client Project Director">
             The selected option is {gbp(cost.difference)} over the allowance, above the Client Project Manager limit, so only the Client Project Director (
-            {project.team.clientDirector}) can approve it. The Director has no login in this prototype
-            {actor.role === 'client' ? ': record the Director’s decision when it is received.' : '; a Client Approver records the Director’s response.'}
+            {project.team.clientDirector}) can approve it.{' '}
+            {actor.role === 'client' ? 'Record the Director’s decision here when it is received.' : 'A Client Approver records the Director’s response here.'}
           </Callout>
         )}
         {actor.role === 'client' && decision.status === 'Pending' && authority && (
