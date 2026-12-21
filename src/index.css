@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Ink: cool graphite used for text, chrome and the app sidebar */
+  --color-ink-50: #f5f7f9;
+  --color-ink-100: #eaeef2;
+  --color-ink-200: #d6dde4;
+  --color-ink-300: #b3bfcb;
+  --color-ink-400: #8a98a8;
+  --color-ink-500: #67778a;
+  --color-ink-600: #516073;
+  --color-ink-700: #3f4b5b;
+  --color-ink-800: #2a333f;
+  --color-ink-900: #1a2029;
+  --color-ink-950: #10151b;
+
+  /* Brand: verdigris teal — precise, calm, technical */
+  --color-brand-50: #eefaf7;
+  --color-brand-100: #d5f2ea;
+  --color-brand-200: #aee3d5;
+  --color-brand-300: #7bcdb9;
+  --color-brand-400: #4cb29e;
+  --color-brand-500: #2a9683;
+  --color-brand-600: #1d7a6b;
+  --color-brand-700: #1a6257;
+  --color-brand-800: #184f47;
+  --color-brand-900: #16423c;
+  --color-brand-950: #0a2622;
+
+  /* Sand: warm neutral surfaces for the marketing site */
+  --color-sand-50: #faf9f6;
+  --color-sand-100: #f3f1ec;
+  --color-sand-200: #e7e3da;
+  --color-sand-300: #d6cfc1;
+
+  /* Decision status palette (validated for colour-vision deficiency, always paired with a label) */
+  --color-st-approved: #0f9d58;
+  --color-st-pending: #e5a50a;
+  --color-st-escalated: #7048e8;
+  --color-st-reopened: #f76707;
+  --color-st-rejected: #c92a5b;
+  --color-st-proposed: #94a3b8;
+  --color-st-none: #e2e8f0;
+
+  /* Risk factor identity (reference categorical slots 1–5) */
+  --color-rf-age: #257de0;
+  --color-rf-deps: #f47230;
+  --color-rf-cost: #00b894;
+  --color-rf-lead: #f2a600;
+  --color-rf-drift: #ee7fac;
+
+  /* Programme-alert status */
+  --color-lrm-missed: #dc3c3d;
+  --color-lrm-critical: #f18a59;
+  --color-lrm-approaching: #fbb315;
+  --color-lrm-ontrack: #0aac23;
+
+  --shadow-card: 0 1px 2px rgb(16 21 27 / 0.04), 0 1px 1px rgb(16 21 27 / 0.03);
+  --shadow-pop: 0 12px 32px -8px rgb(16 21 27 / 0.22), 0 2px 6px rgb(16 21 27 / 0.08);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-50 font-sans text-ink-900;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--color-brand-200);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-300) transparent;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .grid-paper {
+    background-image: linear-gradient(to right, rgb(16 21 27 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 21 27 / 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .grid-paper-dark {
+    background-image: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* 3D viewer room labels (CSS2D overlay) */
+.twin-room-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgb(16 21 27 / 0.86);
+  color: #fff;
+  font: 500 12px/1.2 'Inter Variable', system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgb(16 21 27 / 0.18);
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+.twin-room-label:hover,
+.twin-room-label:focus-visible {
+  background: #1a6257;
+  outline: none;
+}
+.twin-room-label .pct {
+  font-variant-numeric: tabular-nums;
+  color: #9fe0d1;
+}
