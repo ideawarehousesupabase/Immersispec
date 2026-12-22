@@ -121,20 +121,23 @@ export function OptionReviewDemo() {
       <div ref={ref} className="relative aspect-[4/3] bg-[#eef0f2] lg:aspect-auto lg:min-h-[460px]">
         {near && model ? (
           <Suspense fallback={<div className="absolute inset-0 animate-pulse bg-ink-100" />}>
-            <ModelViewer
-              model={model}
-              preview={preview}
-              selectedElementId="WALL-002"
-              initialRoomId="RM-LON-REC"
-              showLabels={false}
-              zoom={false}
-              className="absolute inset-0"
-              ariaLabel="Interactive 3D preview of the reception. Drag to orbit."
-            >
-              <div className="pointer-events-none absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-ink-600 shadow-card">
-                Drag to orbit
-              </div>
-            </ModelViewer>
+            {/* The viewer root is position: relative, so it fills this absolute wrapper instead of taking "absolute" itself. */}
+            <div className="absolute inset-0">
+              <ModelViewer
+                model={model}
+                preview={preview}
+                selectedElementId="WALL-002"
+                initialRoomId="RM-LON-REC"
+                showLabels={false}
+                zoom={false}
+                className="h-full w-full"
+                ariaLabel="Interactive 3D preview of the reception. Drag to orbit."
+              >
+                <div className="pointer-events-none absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-ink-600 shadow-card">
+                  Drag to orbit
+                </div>
+              </ModelViewer>
+            </div>
           </Suspense>
         ) : (
           <div className="absolute inset-0 animate-pulse bg-ink-100" />
